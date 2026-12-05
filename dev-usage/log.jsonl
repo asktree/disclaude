@@ -4,3 +4,4 @@
 {"at":"2026-10-13T17:51:33.294Z","session":"c61383e2","by":"Claude","calls":28,"inputTokens":55,"outputTokens":17075,"cacheReadTokens":4686375,"cacheWriteTokens":433208,"webSearches":0,"costUsd":4.7447}
 {"at":"2026-10-15T16:31:23.277Z","session":"c61383e2","by":"Claude","calls":57,"inputTokens":113,"outputTokens":24196,"cacheReadTokens":11332039,"cacheWriteTokens":673240,"webSearches":0,"costUsd":8.1367}
 {"at":"2026-11-22T17:35:26.162Z","session":"c61383e2","by":"Claude","calls":85,"inputTokens":171,"outputTokens":33099,"cacheReadTokens":16279769,"cacheWriteTokens":968116,"webSearches":0,"costUsd":11.6635}
+{"at":"2026-12-05T17:31:26.414Z","session":"c61383e2","by":"Claude","calls":118,"inputTokens":240,"outputTokens":40731,"cacheReadTokens":20479133,"cacheWriteTokens":1366658,"webSearches":0,"costUsd":15.8447}
