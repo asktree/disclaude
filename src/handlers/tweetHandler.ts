@@ -99,12 +99,24 @@ export class TweetEmbedHandler {
       const failures: string[] = [];
       let posted = 0;
 
+      // A link whose tweet is already shown as the quoted tweet of another
+      // link in the same message would be a duplicate preview; skip it.
+      const quotedIds = new Set<string>();
+      for (const r of results) {
+        if (r.ok && r.tweet.quote?.id) quotedIds.add(r.tweet.quote.id);
+      }
+
       for (let i = 0; i < results.length; i++) {
         const result = results[i];
         const link = toFetch[i];
         if (!result.ok) {
           console.log(`   ⚠️ Could not expand ${link.url}: ${result.message}`);
           if (result.reason !== "error") failures.push(result.message);
+          continue;
+        }
+
+        if (quotedIds.has(result.tweet.id)) {
+          console.log(`   ↪️ Skipped ${link.url}: already shown as a quoted tweet`);
           continue;
         }
 
@@ -125,6 +137,7 @@ export class TweetEmbedHandler {
           authorId: message.author.id,
           createdAt: Date.now(),
         });
+        console.log(`   ✅ Embedded ${link.url} as ${sent.id}`);
         posted++;
       }
 
